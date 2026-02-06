@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a001f, #000000);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.08);
+    padding: 50px 40px;
+    border-radius: 30px;
+    box-shadow: 0 0 40px rgba(255,0,100,0.4);
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg,#ff4b91,#ff9a9e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    font-size: 18px;
+    margin: 10px 0;
+    opacity: 0.9;
+}
+
+.button {
+    margin-top: 25px;
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(45deg,#ff4b91,#ff1e3c);
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(255,0,100,0.6);
+}
+
+.button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display:none;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: #ff4b91;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);} 
+    to {opacity:1; transform:translateY(0);} 
+}
+
+iframe { display:none; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <p>You are the reason my heart smiles every day.</p>
+    <p>With you, every moment feels magical.</p>
+    <p>Your love is my favorite place to be.</p>
+    <p>I promise to cherish you today and always.</p>
+    <button class="button" onclick="showLove()">Tap Here ❤️</button>
+    <p id="finalMessage" class="hidden" style="margin-top:20px;font-size:20px;">
+        Forever Yours ❤️<br>
+        <span style="font-size:16px;opacity:0.8;">With love from Susan Khatiwada 💕</span>
+    </p>
+</div>
+
+<!-- Background Music: Replace VIDEO_ID with actual YouTube ID -->
+<iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID" allow="autoplay"></iframe>
+
+<script>
+function showLove(){
+    document.getElementById('finalMessage').classList.remove('hidden');
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
